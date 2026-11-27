@@ -103,19 +103,23 @@ def art_storm(d, x, y, s):
 
 
 def art_olive(d, x, y, s):
-    """An olive branch on a pale sky."""
+    """An olive branch: a diagonal stem with alternating leaves and olives."""
     d.rectangle([x, y, x + s, y + s], fill=(232, 240, 228))
-    d.arc([x + s * 0.18, y + s * 0.20, x + s * 0.86, y + s * 0.88], start=200, end=20,
-          fill=(90, 130, 70), width=4)
-    for t in (0.25, 0.45, 0.65, 0.85):
-        import math
-        a = math.radians(200 + t * 180)
-        cx = x + s * (0.52 + 0.34 * math.cos(a))
-        cy = y + s * (0.54 + 0.34 * math.sin(a))
-        d.ellipse([cx - s * 0.09, cy - s * 0.05, cx + s * 0.09, cy + s * 0.05],
-                  fill=(110, 160, 80))
-    d.ellipse([x + s * 0.62, y + s * 0.62, x + s * 0.78, y + s * 0.78], fill=(60, 100, 50))
-    d.ellipse([x + s * 0.70, y + s * 0.70, x + s * 0.86, y + s * 0.86], fill=(60, 100, 50))
+    # diagonal stem from bottom-left to top-right
+    d.line([x + s * 0.16, y + s * 0.86, x + s * 0.84, y + s * 0.14],
+           fill=(90, 130, 70), width=4)
+    # leaves alternating along the stem
+    for i, t in enumerate((0.18, 0.36, 0.54, 0.72)):
+        bx = x + s * (0.16 + 0.68 * t)
+        by = y + s * (0.86 - 0.72 * t)
+        if i % 2 == 0:
+            x0, x1 = bx - s * 0.02, bx + s * 0.15
+        else:
+            x0, x1 = bx - s * 0.15, bx + s * 0.02
+        d.ellipse([x0, by - s * 0.05, x1, by + s * 0.05], fill=(110, 160, 80))
+    # two olives hanging near the stem
+    d.ellipse([x + s * 0.60, y + s * 0.60, x + s * 0.74, y + s * 0.74], fill=(60, 100, 50))
+    d.ellipse([x + s * 0.68, y + s * 0.70, x + s * 0.82, y + s * 0.84], fill=(60, 100, 50))
 
 
 def art_passport(d, x, y, s):
